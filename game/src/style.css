@@ -1,0 +1,235 @@
+/* Lullock — the quiet chrome around the canvas.
+   Warm cream on deep night teal; low contrast on purpose, nothing glares.
+   No purple anywhere. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0e1a20;
+  color: #e9dcc3;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#stage:active { cursor: grabbing; }
+
+.hidden { display: none !important; }
+
+/* --- title card --- */
+#title-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 90vw);
+  text-align: center;
+  padding: 36px 40px 30px;
+  background: rgba(14, 26, 32, 0.72);
+  border: 1px solid rgba(233, 220, 195, 0.22);
+  border-radius: 18px;
+  backdrop-filter: blur(3px);
+}
+
+#title-card h1 {
+  margin: 0 0 6px;
+  font-size: 54px;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  color: #f3e3b8;
+}
+
+#title-card .tagline {
+  margin: 0 0 22px;
+  font-size: 17px;
+  font-style: italic;
+  color: #a89a7e;
+}
+
+#title-card .how {
+  margin: 0 auto 22px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #e9dcc3;
+}
+
+#title-card .how li::before {
+  content: '— ';
+  color: #f6c177;
+}
+
+#title-card .promise {
+  margin: 0 0 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #7d7261;
+}
+
+button {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f6c177;
+  color: #1c241f;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 34px;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+button:hover { background: #ffdf9e; }
+button:focus-visible { outline: 2px solid #e9dcc3; outline-offset: 3px; }
+
+/* --- heads-up display --- */
+#hud {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 15px;
+}
+
+#hud .left { display: flex; align-items: baseline; gap: 14px; }
+
+#scene-name {
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: #f3e3b8;
+}
+
+#scene-line {
+  font-style: italic;
+  color: #a89a7e;
+}
+
+#moons { display: flex; gap: 8px; align-items: center; }
+
+#moons span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 220, 195, 0.5);
+  display: inline-block;
+}
+
+#moons span.lit { background: #f6c177; border-color: #f6c177; }
+#moons span.now { border-color: #f6c177; box-shadow: 0 0 8px rgba(246, 193, 119, 0.6); }
+
+#mute {
+  pointer-events: auto;
+  background: transparent;
+  color: #a89a7e;
+  border: 1px solid rgba(233, 220, 195, 0.3);
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 999px;
+}
+
+#mute:hover { color: #e9dcc3; }
+
+/* --- toast: one soft line at a time --- */
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 78px;
+  transform: translateX(-50%);
+  font-style: italic;
+  font-size: 17px;
+  color: #e9dcc3;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+#toast.show { opacity: 1; }
+
+/* --- hint bar --- */
+#hint {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13.5px;
+  color: #a89a7e;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* --- breathing cue --- */
+#breath-wrap {
+  position: fixed;
+  left: 50%;
+  top: 76%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+#breath-label {
+  font-size: 30px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #f3e3b8;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+#breath-round {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #a89a7e;
+}
+
+/* --- goodnight --- */
+#done-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(520px, 90vw);
+  padding: 34px 36px;
+  background: rgba(14, 26, 32, 0.66);
+  border: 1px solid rgba(233, 220, 195, 0.18);
+  border-radius: 18px;
+}
+
+#done-card h2 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  color: #f3e3b8;
+}
+
+#done-card p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-style: italic;
+  color: #a89a7e;
+  line-height: 1.7;
+}
+
+#done-card button { margin-top: 18px; }

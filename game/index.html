@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div id="title-card">
+  <h1>Lullock</h1>
+  <p class="tagline">the bedtime puzzle that dims you to sleep</p>
+  <ul class="how">
+    <li>One slow dial, three quiet nights.</li>
+    <li>Drag a ring — or choose one with 1, 2, 3 and turn it with &larr; &rarr; — until every light rests on its mark.</li>
+    <li>As the lights come home, the room dims and the night sound quiets.</li>
+    <li>When the last light is home, breathe with the circle. Then sleep.</li>
+  </ul>
+  <p class="promise">NO SCORE &middot; NO TIMER &middot; NO FAILING &middot; NOTHING TO RUSH</p>
+  <button id="begin" type="button">Begin the night</button>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="left">
+    <span id="scene-name">The Meadow</span>
+    <span id="scene-line">Guide the fireflies home.</span>
+  </div>
+  <div id="moons" aria-label="nights settled"><span></span><span></span><span></span></div>
+  <button id="mute" type="button">sound on</button>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<div id="breath-wrap" class="hidden">
+  <div id="breath-label">breathe in</div>
+  <div id="breath-round"></div>
+</div>
+
+<div id="done-card" class="hidden">
+  <h2>Goodnight.</h2>
+  <p>The lights are home, the room is dark, and the night is quiet.</p>
+  <p>Close the lid when you are ready.</p>
+  <button id="again" type="button">Begin another night</button>
+</div>
+
+<div id="hint" class="hidden"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
