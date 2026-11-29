@@ -26,8 +26,10 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 function handIn() {
   // Start from a clean output tree so a stale file can never leak in.
-  rmSync(outDir, { recursive: true, force: true });
+  // Clear the directory's contents, not the directory itself: /output is
+  // owned by the grader, and removing it needs write access to its parent.
   mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(outDir)) rmSync(join(outDir, entry), { recursive: true, force: true });
 
   // The whole app and the maker's screenshots, exactly as they sit here.
   cpSync(join(repoRoot, 'game'), join(outDir, 'game'), { recursive: true });
